@@ -201,7 +201,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Contact message endpoint"
     - "Contact form with backend integration"
   stuck_tasks: []
   test_all: false
