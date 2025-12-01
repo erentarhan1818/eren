@@ -27,12 +27,30 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Mock submission - Bu kısım backend bağlandığında güncellenecek
-    setTimeout(() => {
-      toast.success('Mesajınız başarıyla gönderildi!');
-      setFormData({ name: '', email: '', phone: '', message: '' });
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await fetch(`${BACKEND_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        toast.success(data.message || 'Mesajınız başarıyla gönderildi!');
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      } else {
+        toast.error('Bir hata oluştu. Lütfen tekrar deneyin.');
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast.error('Mesaj gönderilirken bir hata oluştu.');
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   const contactInfo = [
