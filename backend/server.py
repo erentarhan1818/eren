@@ -39,7 +39,7 @@ async def send_contact_message(contact: ContactMessage):
     contact.timestamp = datetime.utcnow()
     
     # Log the message
-    logger.info(f"New contact message received:")
+    logger.info("New contact message received:")
     logger.info(f"Name: {contact.name}")
     logger.info(f"Email: {contact.email}")
     logger.info(f"Phone: {contact.phone}")
